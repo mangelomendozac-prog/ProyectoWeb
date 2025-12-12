@@ -1,0 +1,103 @@
+    <div class="fondo-cerebro"></div>
+    <div class="capa-neuronal"></div>
+
+<div class="contenedor-principal" style="margin-top:80px;">
+        <h1 class="titulo-principal">Curiosidades del Cerebro</h1>
+        <p class="subtitulo-principal">Pequeños secretos que te sorprenderán</p>
+
+        <div class="tarjetas-curiosidades">
+            <div class="tarjeta">
+                <h3 class="titulo-tarjeta">Procesa información rápido</h3>
+                <p class="descripcion-tarjeta">El cerebro puede procesar información a velocidades mayores a 400 km/h, coordinando millones de señales eléctricas al mismo tiempo.</p>
+            </div>
+            <div class="tarjeta">
+                <h3 class="titulo-tarjeta">Más conexiones que estrellas</h3>
+                <p class="descripcion-tarjeta">Se estima que existen aproximadamente 100 billones de conexiones sinápticas en el cerebro humano.</p>
+            </div>
+            <div class="tarjeta">
+                <h3 class="titulo-tarjeta">No siente dolor</h3>
+                <p class="descripcion-tarjeta">Aunque el cerebro controla el dolor, no puede sentir dolor por sí mismo.</p>
+            </div>
+            <div class="tarjeta">
+                <h3 class="titulo-tarjeta">Genera nuevas conexiones</h3>
+                <p class="descripcion-tarjeta">A lo largo de la vida, el cerebro sigue creando nuevas conexiones neuronales según las experiencias.</p>
+            </div>
+            <div class="tarjeta">
+                <h3 class="titulo-tarjeta">Sueños y emociones</h3>
+                <p class="descripcion-tarjeta">Durante el sueño, el cerebro procesa emociones y recuerdos, ayudando a la memoria y al aprendizaje.</p>
+            </div>
+        </div>
+        
+        
+        <div class="tarjeta">
+        <div class="tarjeta" ngSkipHydration></div>    
+  <h3 class="titulo-tarjeta">🧠 Explorando el Cerebro Humano</h3>
+
+  <h2>Partes del cerebro</h2>
+
+  <!-- Indicador de carga -->
+  @if (isLoading) {
+    <div class="loading">
+      <p>⏳ Cargando partes del cerebro...</p>
+    </div>
+  }
+
+  <!-- Lista de partes -->
+  @if (!isLoading && parts.length > 0) {
+    <ul class="brain-parts-list">
+      @for (p of parts; track p.id) {
+        <li [class.selected]="isSelected(p)"
+            (click)="onSelectPart(p)"
+            class="brain-part-item">
+          <div class="part-content">
+            <strong>{{ p.name }}</strong>
+            <span class="region-badge">{{ p.region }}</span>
+            <p class="part-function">{{ p.function }}</p>
+          </div>
+          @if (isSelected(p)) {
+            <span class="check-icon">✓</span>
+          }
+        </li>
+      }
+    </ul>
+
+    <!-- Botón para limpiar selección -->
+    @if (selectedPart) {
+      <button (click)="onClearSelection()" class="clear-btn">
+        🗑️ Limpiar selección
+      </button>
+    }
+  }
+
+  <!-- Si no hay partes después de cargar -->
+  @if (!isLoading && parts.length === 0) {
+    <div style="background: #fee; padding: 1rem; border-radius: 8px; color: #c00;">
+      <p>❌ No se cargaron partes del cerebro</p>
+    </div>
+  }
+
+  <!-- Información de la parte seleccionada -->
+  @if (selectedPart) {
+    <div class="selection-info">
+      <h3>📍 Seleccionado actualmente:</h3>
+      <div class="selected-card">
+        <h4>{{ selectedPart.name }}</h4>
+        <p><strong>Región:</strong> {{ selectedPart.region }}</p>
+        <p><strong>Función:</strong> {{ selectedPart.function }}</p>
+      </div>
+    </div>
+  }
+</div>
+
+
+
+        <a routerLink="/vidaactualycuriosidades" class="boton-principal">Descubrir las funciones →</a>
+
+        
+</div>
+
+    <script>
+    function toggleMenu() {
+        document.getElementById('menuNav').classList.toggle('mostrar');
+    }
+    </script>
